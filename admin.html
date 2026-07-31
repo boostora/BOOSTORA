@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard – Boostora</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;transition:0.3s;}
+.stat-card:hover{border-color:rgba(124,243,198,0.1);}
+.stat-card .num{font-size:32px;font-weight:800;color:#7cf3c6;}
+.stat-card .label{font-size:13px;color:var(--text-muted);margin-top:4px;}
+.stat-card .icon{font-size:24px;margin-bottom:4px;display:block;}
+.status-badge{padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;}
+.status-pending{background:#fef3c7;color:#b45309;}
+.status-processing{background:#dbeafe;color:#1d4ed8;}
+.status-completed{background:#d1fae5;color:#065f46;}
+.status-cancelled{background:#fee2e2;color:#991b1b;}
+.admin-status-select{padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:#fff;font-size:12px;outline:none;}
+.admin-status-select:focus{border-color:#4ea1ff;}
+.search-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.search-bar input{flex:1;padding:10px 16px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:#fff;font-size:14px;outline:none;min-width:200px;}
+.search-bar input:focus{border-color:#4ea1ff;}
+.search-bar select{padding:10px 16px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:#fff;font-size:14px;outline:none;}
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:rgba(255,255,255,0.03);padding:12px 10px;text-align:left;font-weight:700;color:var(--text-muted);font-size:11px;text-transform:uppercase;}
+td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:hover td{background:rgba(255,255,255,0.02);}
+@media(max-width:768px){.admin-stats{grid-template-columns:1fr 1fr;}.stat-card .num{font-size:24px;}.search-bar{flex-direction:column;}.search-bar input,.search-bar select{width:100%;}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="index.html" class="logo">
+<svg viewBox="0 0 100 100" width="40" height="40" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7cf3c6"/><stop offset="50%" stop-color="#4ea1ff"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs><path d="M30 70 L50 28 L70 70" stroke="url(#g)" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="50" cy="72" r="6" fill="url(#g)"/></svg>
+Boostora Admin
+</a>
+<div class="nav-links">
+<button class="btn btn-sm btn-danger" onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+</nav>
+</header>
+
+<div style="height:75px;"></div>
+
+<section style="padding-top:30px;">
+<div class="container">
+
+<div class="admin-stats">
+<div class="stat-card"><span class="icon">📦</span><div class="num" id="totalOrders">0</div><div class="label">Total Orders</div></div>
+<div class="stat-card"><span class="icon">⏳</span><div class="num" id="pendingOrders">0</div><div class="label">Pending</div></div>
+<div class="stat-card"><span class="icon">✅</span><div class="num" id="completedOrders">0</div><div class="label">Completed</div></div>
+<div class="stat-card"><span class="icon">💰</span><div class="num" id="totalRevenue">₹0</div><div class="label">Revenue</div></div>
+</div>
+
+<div class="glass" style="padding:24px;">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+<h3><i class="fas fa-list"></i> All Orders</h3>
+<button class="btn btn-sm btn-success" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+</div>
+
+<div class="search-bar">
+<input type="text" id="adminSearch" placeholder="🔍 Search by name, UTR, WhatsApp..." oninput="filterOrders()" />
+<select id="adminFilter" onchange="filterOrders()">
+<option value="">All Status</option>
+<option value="Pending">Pending</option>
+<option value="Processing">Processing</option>
+<option value="Completed">Completed</option>
+<option value="Cancelled">Cancelled</option>
+</select>
+<button class="btn btn-sm btn-outline" onclick="document.getElementById('adminSearch').value='';document.getElementById('adminFilter').value='';filterOrders();">Clear</button>
+<button class="btn btn-sm" onclick="loadOrders()"><i class="fas fa-sync"></i> Refresh</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th>Customer</th><th>WhatsApp</th><th>Service</th><th>Package</th><th>UTR</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="ordersTableBody"><tr><td colspan="9" style="text-align:center;padding:40px;color:var(--text-muted);">Loading orders...</td></tr></tbody>
+</table>
+</div>
+</div>
+
+</div>
+</section>
+
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
