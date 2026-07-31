@@ -6,9 +6,16 @@
 <title>Boostora – Premium Growth Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-<link rel="stylesheet" href="css/style.css"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+/* ============================================================
+   ALL CSS - FULL STYLES
+============================================================ */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:radial-gradient(ellipse at 30%20%,#1a1a3e,#0a0e1a 80%);color:#fff;min-height:100vh;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+.container{max-width:1400px;margin:auto;padding:0 18px;}
+section{padding:80px 0;position:relative;z-index:1;}
 .bg-particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;}
 .bg-particles span{position:absolute;width:4px;height:4px;background:linear-gradient(135deg,#7cf3c6,#4ea1ff);border-radius:50%;animation:float 15s infinite;opacity:0.3;}
 .bg-particles span:nth-child(1){top:10%;left:10%;animation-delay:0s;}
@@ -20,6 +27,35 @@
 .bg-particles span:nth-child(7){top:15%;left:50%;animation-delay:2.5s;}
 .bg-particles span:nth-child(8){top:60%;left:40%;animation-delay:4.5s;width:7px;height:7px;}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0deg);opacity:0.3;}50%{transform:translateY(-100px) rotate(180deg);opacity:0.8;}}
+.scroll-animate{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.22,1,0.36,1);}
+.scroll-animate.visible{opacity:1;transform:translateY(0);}
+.scroll-animate.delay-1{transition-delay:0.1s;}
+.scroll-animate.delay-2{transition-delay:0.2s;}
+.scroll-animate.delay-3{transition-delay:0.3s;}
+.scroll-animate.delay-4{transition-delay:0.4s;}
+.scroll-animate.delay-5{transition-delay:0.5s;}
+.glass{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:24px;padding:40px 30px;backdrop-filter:blur(20px);transition:0.4s;}
+.glass:hover{border-color:rgba(124,243,198,0.08);}
+.section-header{text-align:center;margin-bottom:40px;}
+.section-header h2{font-size:38px;font-weight:800;background:linear-gradient(135deg,#7cf3c6,#4ea1ff,#a78bfa);-webkit-background-clip:text;color:transparent;display:inline-block;position:relative;}
+.section-header h2::after{content:'';display:block;width:60px;height:3px;margin:8px auto 0;background:linear-gradient(90deg,#7cf3c6,#4ea1ff);border-radius:10px;}
+.section-header p{opacity:0.5;max-width:600px;margin:10px auto 0;font-size:15px;}
+.btn{display:inline-block;padding:12px 28px;border-radius:12px;font-weight:600;background:linear-gradient(135deg,#7cf3c6,#4ea1ff);color:#000;transition:0.3s;cursor:pointer;border:none;font-size:14px;}
+.btn:hover{transform:scale(1.04);box-shadow:0 8px 30px rgba(78,161,255,0.2);}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,0.1);color:#fff;}
+.btn-outline:hover{background:rgba(255,255,255,0.02);border-color:rgba(255,255,255,0.15);}
+.btn-sm{padding:8px 18px;font-size:12px;border-radius:8px;}
+.btn-danger{background:#dc2626;color:#fff;}
+.btn-danger:hover{background:#b91c1c;}
+.btn-success{background:#16a34a;color:#fff;}
+.btn-success:hover{background:#15803d;}
+header{position:fixed;top:0;left:0;width:100%;z-index:999;background:rgba(10,14,30,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.03);}
+nav{max-width:1400px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;background:linear-gradient(135deg,#7cf3c6,#4ea1ff,#a78bfa);-webkit-background-clip:text;color:transparent;}
+.logo svg{width:40px;height:40px;}
+.nav-links{display:flex;gap:20px;align-items:center;font-size:14px;flex-wrap:wrap;}
+.nav-links a{color:rgba(255,255,255,0.5);transition:0.3s;font-weight:500;}
+.nav-links a:hover{color:#7cf3c6;}
 .hero .glass{display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:center;padding:50px 40px;}
 .hero h1{font-size:48px;font-weight:900;line-height:1.08;}
 .hero h1 .gradient{background:linear-gradient(135deg,#7cf3c6,#4ea1ff,#a78bfa);-webkit-background-clip:text;color:transparent;}
@@ -158,6 +194,10 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 .qr-modal-content .btn-confirm{background:linear-gradient(135deg,#7cf3c6,#4ea1ff);color:#000;padding:14px 30px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px;transition:0.3s;margin-top:12px;width:100%;}
 .qr-modal-content .btn-confirm:hover{transform:scale(1.02);box-shadow:0 8px 30px rgba(78,161,255,0.15);}
 .qr-modal-content .btn-confirm:disabled{opacity:0.5;cursor:not-allowed;transform:none !important;}
+#customToast{position:fixed;bottom:30px;right:30px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:14px;z-index:99999;max-width:400px;box-shadow:0 10px 40px rgba(0,0,0,0.4);transform:translateY(100px);opacity:0;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);background:#0b1e33;color:#fff;border-left:4px solid #7cf3c6;backdrop-filter:blur(20px);}
+#customToast.show{transform:translateY(0);opacity:1;}
+#customToast.error{background:#7f1d1d;border-left-color:#ff6b6b;}
+#customToast.success{background:#0b1e33;border-left-color:#7cf3c6;}
 @media(max-width:992px){.hero .glass{grid-template-columns:1fr;gap:30px;padding:30px 20px}.hero h1{font-size:36px}.service-grid{grid-template-columns:repeat(3,1fr)}.steps-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr 1fr}.policy-grid{grid-template-columns:1fr 1fr}.faq-grid{grid-template-columns:1fr}}
 @media(max-width:768px){.hero h1{font-size:28px}.service-grid{grid-template-columns:1fr 1fr}.package-grid{grid-template-columns:1fr}.steps-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.policy-grid{grid-template-columns:1fr}.nav-links a:not(.btn){display:none}.section-header h2{font-size:28px}.section-head-hider h2{font-size:28px}}
 @media(max-width:480px){.hero h1{font-size:22px}.service-grid{grid-template-columns:1fr}.live-dashboard{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:1fr 1fr}.whatsapp-float{width:48px;height:48px;font-size:22px;bottom:16px;right:16px;border-radius:12px}.btn-group{flex-direction:column}.social-row{flex-direction:column;align-items:center}.social-link{width:100%;justify-content:center}.section-head-hider h2{font-size:22px}}
@@ -218,31 +258,41 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 <div class="glass">
 <div class="section-header"><h2>Our Services</h2><p>High Quality • Fast Delivery • 100% Safe & Secure</p></div>
 <div class="service-grid">
-<div class="service-card scroll-animate" onclick="location.href='#packages'"><div class="icon-wrap" style="background:#1877F2;"><i class="fab fa-facebook-f"></i></div><h3>Meta Ads</h3><p>Facebook & Instagram</p></div>
-<div class="service-card scroll-animate delay-1" onclick="location.href='#packages'"><div class="icon-wrap" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);"><i class="fab fa-instagram"></i></div><h3>Instagram</h3><p>Followers, Likes, Views</p></div>
-<div class="service-card scroll-animate delay-2" onclick="location.href='#packages'"><div class="icon-wrap" style="background:#FF0000;"><i class="fab fa-youtube"></i></div><h3>YouTube</h3><p>Subscribers & Views</p></div>
-<div class="service-card scroll-animate delay-3" onclick="location.href='#packages'"><div class="icon-wrap" style="background:#25D366;"><i class="fab fa-whatsapp"></i></div><h3>WhatsApp</h3><p>Group Members</p></div>
-<div class="service-card scroll-animate delay-4" onclick="location.href='#packages'"><div class="icon-wrap" style="background:linear-gradient(135deg,#0088cc,#26A5E4);"><i class="fab fa-telegram-plane"></i></div><h3>Telegram</h3><p>Group Members</p></div>
+<div class="service-card scroll-animate" onclick="location.href='#meta-ads'"><div class="icon-wrap" style="background:#1877F2;"><i class="fab fa-facebook-f"></i></div><h3>Meta Ads</h3><p>Facebook & Instagram</p></div>
+<div class="service-card scroll-animate delay-1" onclick="location.href='#instagram-followers'"><div class="icon-wrap" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);"><i class="fab fa-instagram"></i></div><h3>Instagram</h3><p>Followers, Likes, Views</p></div>
+<div class="service-card scroll-animate delay-2" onclick="location.href='#youtube'"><div class="icon-wrap" style="background:#FF0000;"><i class="fab fa-youtube"></i></div><h3>YouTube</h3><p>Subscribers & Views</p></div>
+<div class="service-card scroll-animate delay-3" onclick="location.href='#whatsapp'"><div class="icon-wrap" style="background:#25D366;"><i class="fab fa-whatsapp"></i></div><h3>WhatsApp</h3><p>Group Members</p></div>
+<div class="service-card scroll-animate delay-4" onclick="location.href='#telegram'"><div class="icon-wrap" style="background:linear-gradient(135deg,#0088cc,#26A5E4);"><i class="fab fa-telegram-plane"></i></div><h3>Telegram</h3><p>Group Members</p></div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- PACKAGES (Shortened for space - add all packages) -->
+<!-- PACKAGES SECTION -->
 <section id="packages" style="background:radial-gradient(ellipse at 30% 20%, rgba(124,243,198,0.01), transparent 70%);">
 <div class="container">
 <div class="glass">
 
-<!-- Meta Ads -->
-<div class="section-head-hider scroll-animate"><div class="icon-big" style="color:#1877F2;"><i class="fab fa-facebook-f"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#1877F2,#4ea1ff);-webkit-background-clip:text;color:transparent;">Meta Ads</span></h2><div class="sub-text">High-converting Facebook & Instagram ads</div><div class="glow-line" style="background:linear-gradient(90deg,#1877F2,#4ea1ff);"></div></div>
+<!-- META ADS -->
+<div id="meta-ads" class="section-head-hider scroll-animate">
+<div class="icon-big" style="color:#1877F2;"><i class="fab fa-facebook-f"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#1877F2,#4ea1ff);-webkit-background-clip:text;color:transparent;">Meta Ads</span></h2>
+<div class="sub-text">High-converting Facebook & Instagram ads</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#1877F2,#4ea1ff);"></div>
+</div>
 <div class="package-grid">
 <div class="premium-package scroll-animate"><div class="side-glow" style="background:linear-gradient(180deg,#1877F2,#4ea1ff);"></div><div class="top-border" style="background:linear-gradient(90deg,#1877F2,#4ea1ff);"></div><span class="pkg-badge hot">🔥 BASIC</span><div class="pkg-title"><i class="fab fa-facebook-f" style="color:#1877F2;margin-right:8px;"></i>Meta Ads BASIC</div><div class="pkg-tagline">Perfect for starters</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> 1 Day Ad Setup</li><li><i class="fas fa-check-circle"></i> Ad Creative Included</li><li><i class="fas fa-check-circle"></i> Targeted Ad Setup</li></ul><div class="pkg-price-wrap"><span class="old-price">₹1,499</span><span class="new-price">₹999</span><span class="save-tag">✨ Save ₹500</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> Trusted</span><span><i class="fas fa-bolt"></i> Quick</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#1877F2,#4ea1ff);color:#fff;box-shadow:0 4px 20px rgba(24,119,242,0.15);" onclick="openPayment(999,'Meta Ads BASIC','Basic')">Get Started →</button></div>
 <div class="premium-package scroll-animate delay-1" style="border-color:rgba(255,215,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#ffd700,#ff9f4d);"></div><div class="top-border" style="background:linear-gradient(90deg,#ffd700,#ff9f4d);"></div><span class="pkg-badge popular">⭐ PRO</span><div class="pkg-title"><i class="fab fa-facebook-f" style="color:#ffd700;margin-right:8px;"></i>Meta Ads PRO</div><div class="pkg-tagline">Best for growing businesses</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> 1 Week Ads Boost</li><li><i class="fas fa-check-circle"></i> 1 Ad Creative</li><li><i class="fas fa-check-circle"></i> Daily Reports & Services</li></ul><div class="pkg-price-wrap"><span class="old-price">₹2,499</span><span class="new-price">₹1,999</span><span class="save-tag">✨ Save ₹500</span></div><div class="pkg-trust"><span><i class="fas fa-chart-line"></i> Result Driven</span><span><i class="fas fa-headset"></i> 24/7 Support</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#ffd700,#ff9f4d);color:#000;box-shadow:0 4px 20px rgba(255,215,0,0.15);" onclick="openPayment(1999,'Meta Ads PRO','Pro')">Go PRO →</button></div>
 <div class="premium-package scroll-animate delay-2" style="border-color:rgba(255,69,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#ff4500,#ff6b6b);"></div><div class="top-border" style="background:linear-gradient(90deg,#ff4500,#ff6b6b);"></div><span class="pkg-badge premium">👑 PREMIUM</span><div class="pkg-title"><i class="fab fa-facebook-f" style="color:#ff4500;margin-right:8px;"></i>Meta Ads PREMIUM</div><div class="pkg-tagline">Grow Faster. Advertise Smarter.</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> 1 Month Full Campaign</li><li><i class="fas fa-check-circle"></i> Full Meta Ads Strategy</li><li><i class="fas fa-check-circle"></i> Weekly Reports & 24/7 Support</li></ul><div class="pkg-price-wrap"><span class="old-price">₹7,999</span><span class="new-price">₹3,999</span><span class="save-tag">✨ Save ₹4,000</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Trusted</span><span><i class="fas fa-crown"></i> Premium</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#ff4500,#ff6b6b);color:#fff;box-shadow:0 4px 20px rgba(255,69,0,0.15);" onclick="openPayment(3999,'Meta Ads PREMIUM','Premium')">Get Started →</button></div>
 </div>
 
-<!-- Instagram Followers -->
-<div id="instagram-followers" class="section-head-hider scroll-animate delay-1" style="margin-top:50px;"><div class="icon-big" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;"><i class="fab fa-instagram"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Followers</span></h2><div class="sub-text">Real & active profiles. No password required.</div><div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div></div>
+<!-- INSTAGRAM FOLLOWERS -->
+<div id="instagram-followers" class="section-head-hider scroll-animate delay-1" style="margin-top:50px;">
+<div class="icon-big" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;"><i class="fab fa-instagram"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Followers</span></h2>
+<div class="sub-text">Real & active profiles. No password required.</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div>
+</div>
 <div class="package-grid">
 <div class="premium-package scroll-animate"><div class="side-glow" style="background:linear-gradient(180deg,#f09433,#bc1888);"></div><div class="top-border" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div><span class="pkg-badge hot">🔥 HOT</span><div class="pkg-title"><i class="fab fa-instagram" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;margin-right:8px;"></i>500 Followers</div><div class="pkg-tagline">Real & active profiles</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real & active profiles</li><li><i class="fas fa-check-circle"></i> No password required</li><li><i class="fas fa-check-circle"></i> Safe & gradual delivery</li></ul><div class="pkg-price-wrap"><span class="old-price">₹179</span><span class="new-price">₹99</span><span class="save-tag">✨ Save ₹80</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#f09433,#bc1888);color:#fff;box-shadow:0 4px 20px rgba(225,48,108,0.15);" onclick="openPayment(99,'Instagram Followers','500')">Buy Now →</button></div>
 <div class="premium-package scroll-animate delay-1" style="border-color:rgba(255,215,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#ffd700,#ff9f4d);"></div><div class="top-border" style="background:linear-gradient(90deg,#ffd700,#ff9f4d);"></div><span class="pkg-badge popular">⭐ POPULAR</span><div class="pkg-title"><i class="fab fa-instagram" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;margin-right:8px;"></i>1K Followers</div><div class="pkg-tagline">Most popular pack</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real & active profiles</li><li><i class="fas fa-check-circle"></i> No password required</li><li><i class="fas fa-check-circle"></i> Organic-looking growth</li></ul><div class="pkg-price-wrap"><span class="old-price">₹349</span><span class="new-price">₹249</span><span class="save-tag">✨ Save ₹100</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#ffd700,#ff9f4d);color:#000;box-shadow:0 4px 20px rgba(255,215,0,0.15);" onclick="openPayment(249,'Instagram Followers','1K')">Buy Now →</button></div>
@@ -250,8 +300,13 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 <div class="premium-package scroll-animate delay-5" style="border-color:rgba(220,39,67,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#dc2743,#ff6b6b);"></div><div class="top-border" style="background:linear-gradient(90deg,#dc2743,#ff6b6b);"></div><span class="pkg-badge limited">🔥 LIMITED</span><div class="pkg-title"><i class="fab fa-instagram" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;margin-right:8px;"></i>100K Followers</div><div class="pkg-tagline">Maximum growth</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real & active profiles</li><li><i class="fas fa-check-circle"></i> Safe delivery</li><li><i class="fas fa-check-circle"></i> Premium support</li></ul><div class="pkg-price-wrap"><span class="old-price">₹20,999</span><span class="new-price">₹16,999</span><span class="save-tag">✨ Save ₹4,000</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-crown"></i> Premium</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#dc2743,#ff6b6b);color:#fff;box-shadow:0 4px 20px rgba(220,39,67,0.15);" onclick="openPayment(16999,'Instagram Followers','100K')">Buy Now →</button></div>
 </div>
 
-<!-- Instagram Likes -->
-<div class="section-head-hider scroll-animate delay-2" style="margin-top:50px;"><div class="icon-big" style="color:#EF4444;"><i class="fas fa-heart"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Likes</span></h2><div class="sub-text">Boost engagement on your posts with real likes</div><div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div></div>
+<!-- INSTAGRAM LIKES -->
+<div class="section-head-hider scroll-animate delay-2" style="margin-top:50px;">
+<div class="icon-big" style="color:#EF4444;"><i class="fas fa-heart"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Likes</span></h2>
+<div class="sub-text">Boost engagement on your posts with real likes</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div>
+</div>
 <div class="package-grid">
 <div class="premium-package scroll-animate"><div class="side-glow" style="background:linear-gradient(180deg,#f09433,#bc1888);"></div><div class="top-border" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div><span class="pkg-badge hot">🔥 HOT</span><div class="pkg-title"><i class="fas fa-heart" style="color:#EF4444;margin-right:8px;"></i>500 Likes</div><div class="pkg-tagline">Starter engagement boost</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real likes</li><li><i class="fas fa-check-circle"></i> Safe delivery</li><li><i class="fas fa-check-circle"></i> Gradual speed</li></ul><div class="pkg-price-wrap"><span class="old-price">₹39</span><span class="new-price">₹29</span><span class="save-tag">✨ Save ₹10</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#f09433,#bc1888);color:#fff;box-shadow:0 4px 20px rgba(225,48,108,0.15);" onclick="openPayment(29,'Instagram Likes','500')">Buy Now →</button></div>
 <div class="premium-package scroll-animate delay-1" style="border-color:rgba(255,215,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#ffd700,#ff9f4d);"></div><div class="top-border" style="background:linear-gradient(90deg,#ffd700,#ff9f4d);"></div><span class="pkg-badge popular">⭐ POPULAR</span><div class="pkg-title"><i class="fas fa-heart" style="color:#EF4444;margin-right:8px;"></i>1K Likes</div><div class="pkg-tagline">Most ordered engagement pack</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real likes</li><li><i class="fas fa-check-circle"></i> Safe delivery</li><li><i class="fas fa-check-circle"></i> Gradual speed</li></ul><div class="pkg-price-wrap"><span class="old-price">₹59</span><span class="new-price">₹49</span><span class="save-tag">✨ Save ₹10</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#ffd700,#ff9f4d);color:#000;box-shadow:0 4px 20px rgba(255,215,0,0.15);" onclick="openPayment(49,'Instagram Likes','1K')">Buy Now →</button></div>
@@ -259,8 +314,13 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 <div class="premium-package scroll-animate delay-5" style="border-color:rgba(220,39,67,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#dc2743,#ff6b6b);"></div><div class="top-border" style="background:linear-gradient(90deg,#dc2743,#ff6b6b);"></div><span class="pkg-badge limited">🔥 LIMITED</span><div class="pkg-title"><i class="fas fa-heart" style="color:#EF4444;margin-right:8px;"></i>100K Likes</div><div class="pkg-tagline">Maximum engagement value</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real likes</li><li><i class="fas fa-check-circle"></i> Secure</li><li><i class="fas fa-check-circle"></i> Gradual</li></ul><div class="pkg-price-wrap"><span class="old-price">₹4,199</span><span class="new-price">₹3,599</span><span class="save-tag">✨ Save ₹600</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-crown"></i> Premium</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#dc2743,#ff6b6b);color:#fff;box-shadow:0 4px 20px rgba(220,39,67,0.15);" onclick="openPayment(3599,'Instagram Likes','100K')">Buy Now →</button></div>
 </div>
 
-<!-- Instagram Views -->
-<div class="section-head-hider scroll-animate delay-3" style="margin-top:50px;"><div class="icon-big" style="color:#7C3AED;"><i class="fas fa-eye"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Views</span></h2><div class="sub-text">Increase reach on reels & videos with real views</div><div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div></div>
+<!-- INSTAGRAM VIEWS -->
+<div class="section-head-hider scroll-animate delay-3" style="margin-top:50px;">
+<div class="icon-big" style="color:#7C3AED;"><i class="fas fa-eye"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Views</span></h2>
+<div class="sub-text">Increase reach on reels & videos with real views</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div>
+</div>
 <div class="package-grid">
 <div class="premium-package scroll-animate"><div class="side-glow" style="background:linear-gradient(180deg,#f09433,#bc1888);"></div><div class="top-border" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div><span class="pkg-badge hot">🔥 HOT</span><div class="pkg-title"><i class="fas fa-eye" style="color:#7C3AED;margin-right:8px;"></i>500 Views</div><div class="pkg-tagline">Quick visibility boost</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real views</li><li><i class="fas fa-check-circle"></i> Fast start</li><li><i class="fas fa-check-circle"></i> Safe</li></ul><div class="pkg-price-wrap"><span class="old-price">₹39</span><span class="new-price">₹29</span><span class="save-tag">✨ Save ₹10</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#f09433,#bc1888);color:#fff;box-shadow:0 4px 20px rgba(225,48,108,0.15);" onclick="openPayment(29,'Instagram Views','500')">Buy Now →</button></div>
 <div class="premium-package scroll-animate delay-1" style="border-color:rgba(255,215,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#ffd700,#ff9f4d);"></div><div class="top-border" style="background:linear-gradient(90deg,#ffd700,#ff9f4d);"></div><span class="pkg-badge popular">⭐ POPULAR</span><div class="pkg-title"><i class="fas fa-eye" style="color:#7C3AED;margin-right:8px;"></i>1K Views</div><div class="pkg-tagline">Best for reels reach</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real views</li><li><i class="fas fa-check-circle"></i> Fast start</li><li><i class="fas fa-check-circle"></i> Safe</li></ul><div class="pkg-price-wrap"><span class="old-price">₹59</span><span class="new-price">₹49</span><span class="save-tag">✨ Save ₹10</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#ffd700,#ff9f4d);color:#000;box-shadow:0 4px 20px rgba(255,215,0,0.15);" onclick="openPayment(49,'Instagram Views','1K')">Buy Now →</button></div>
@@ -268,8 +328,13 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 <div class="premium-package scroll-animate delay-5" style="border-color:rgba(220,39,67,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#dc2743,#ff6b6b);"></div><div class="top-border" style="background:linear-gradient(90deg,#dc2743,#ff6b6b);"></div><span class="pkg-badge limited">🔥 LIMITED</span><div class="pkg-title"><i class="fas fa-eye" style="color:#7C3AED;margin-right:8px;"></i>100K Views</div><div class="pkg-tagline">Maximum reach</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real views</li><li><i class="fas fa-check-circle"></i> Fast start</li><li><i class="fas fa-check-circle"></i> Safe</li></ul><div class="pkg-price-wrap"><span class="old-price">₹4,199</span><span class="new-price">₹3,599</span><span class="save-tag">✨ Save ₹600</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-crown"></i> Premium</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#dc2743,#ff6b6b);color:#fff;box-shadow:0 4px 20px rgba(220,39,67,0.15);" onclick="openPayment(3599,'Instagram Views','100K')">Buy Now →</button></div>
 </div>
 
-<!-- Instagram Story Views -->
-<div class="section-head-hider scroll-animate delay-4" style="margin-top:50px;"><div class="icon-big" style="color:#8B5CF6;"><i class="fas fa-play-circle"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Story Views</span></h2><div class="sub-text">Increase reach on your Instagram stories</div><div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div></div>
+<!-- INSTAGRAM STORY VIEWS -->
+<div class="section-head-hider scroll-animate delay-4" style="margin-top:50px;">
+<div class="icon-big" style="color:#8B5CF6;"><i class="fas fa-play-circle"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;color:transparent;">Instagram Story Views</span></h2>
+<div class="sub-text">Increase reach on your Instagram stories</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div>
+</div>
 <div class="package-grid">
 <div class="premium-package scroll-animate"><div class="side-glow" style="background:linear-gradient(180deg,#f09433,#bc1888);"></div><div class="top-border" style="background:linear-gradient(90deg,#f09433,#bc1888);"></div><span class="pkg-badge hot">🔥 HOT</span><div class="pkg-title"><i class="fas fa-play-circle" style="color:#8B5CF6;margin-right:8px;"></i>500 Story Views</div><div class="pkg-tagline">Starter story visibility</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real story views</li><li><i class="fas fa-check-circle"></i> Fast start</li><li><i class="fas fa-check-circle"></i> Safe</li></ul><div class="pkg-price-wrap"><span class="old-price">₹99</span><span class="new-price">₹79</span><span class="save-tag">✨ Save ₹20</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#f09433,#bc1888);color:#fff;box-shadow:0 4px 20px rgba(225,48,108,0.15);" onclick="openPayment(79,'Instagram Story Views','500')">Buy Now →</button></div>
 <div class="premium-package scroll-animate delay-1" style="border-color:rgba(255,215,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#ffd700,#ff9f4d);"></div><div class="top-border" style="background:linear-gradient(90deg,#ffd700,#ff9f4d);"></div><span class="pkg-badge popular">⭐ POPULAR</span><div class="pkg-title"><i class="fas fa-play-circle" style="color:#8B5CF6;margin-right:8px;"></i>1K Story Views</div><div class="pkg-tagline">Most ordered story pack</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real story views</li><li><i class="fas fa-check-circle"></i> Fast start</li><li><i class="fas fa-check-circle"></i> Safe</li></ul><div class="pkg-price-wrap"><span class="old-price">₹119</span><span class="new-price">₹99</span><span class="save-tag">✨ Save ₹20</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#ffd700,#ff9f4d);color:#000;box-shadow:0 4px 20px rgba(255,215,0,0.15);" onclick="openPayment(99,'Instagram Story Views','1K')">Buy Now →</button></div>
@@ -277,8 +342,13 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 <div class="premium-package scroll-animate delay-5" style="border-color:rgba(220,39,67,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#dc2743,#ff6b6b);"></div><div class="top-border" style="background:linear-gradient(90deg,#dc2743,#ff6b6b);"></div><span class="pkg-badge limited">🔥 LIMITED</span><div class="pkg-title"><i class="fas fa-play-circle" style="color:#8B5CF6;margin-right:8px;"></i>100K Story Views</div><div class="pkg-tagline">Maximum story reach</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real views</li><li><i class="fas fa-check-circle"></i> Fast start</li><li><i class="fas fa-check-circle"></i> Safe</li></ul><div class="pkg-price-wrap"><span class="old-price">₹9,399</span><span class="new-price">₹8,399</span><span class="save-tag">✨ Save ₹1,000</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-crown"></i> Premium</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#dc2743,#ff6b6b);color:#fff;box-shadow:0 4px 20px rgba(220,39,67,0.15);" onclick="openPayment(8399,'Instagram Story Views','100K')">Buy Now →</button></div>
 </div>
 
-<!-- YouTube Section -->
-<div id="youtube" class="section-head-hider scroll-animate delay-5" style="margin-top:50px;"><div class="icon-big" style="color:#FF0000;"><i class="fab fa-youtube"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#FF0000,#ff6b6b);-webkit-background-clip:text;color:transparent;">YouTube</span></h2><div class="sub-text">Real subscribers, views & likes for your channel</div><div class="glow-line" style="background:linear-gradient(90deg,#FF0000,#ff6b6b);"></div></div>
+<!-- YOUTUBE SECTION -->
+<div id="youtube" class="section-head-hider scroll-animate delay-5" style="margin-top:50px;">
+<div class="icon-big" style="color:#FF0000;"><i class="fab fa-youtube"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#FF0000,#ff6b6b);-webkit-background-clip:text;color:transparent;">YouTube</span></h2>
+<div class="sub-text">Real subscribers, views & likes for your channel</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#FF0000,#ff6b6b);"></div>
+</div>
 
 <!-- YouTube Subscribers -->
 <div style="margin-bottom:30px;"><h3 style="text-align:center;font-size:22px;color:#FF0000;margin-bottom:20px;">📺 Subscribers</h3>
@@ -305,7 +375,12 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 </div></div>
 
 <!-- WHATSAPP -->
-<div id="whatsapp" class="section-head-hider scroll-animate delay-1" style="margin-top:50px;"><div class="icon-big" style="color:#25D366;"><i class="fab fa-whatsapp"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#25D366,#7cf3c6);-webkit-background-clip:text;color:transparent;">WhatsApp Members</span></h2><div class="sub-text">Real & active members. No admin access required.</div><div class="glow-line" style="background:linear-gradient(90deg,#25D366,#7cf3c6);"></div></div>
+<div id="whatsapp" class="section-head-hider scroll-animate delay-1" style="margin-top:50px;">
+<div class="icon-big" style="color:#25D366;"><i class="fab fa-whatsapp"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#25D366,#7cf3c6);-webkit-background-clip:text;color:transparent;">WhatsApp Members</span></h2>
+<div class="sub-text">Real & active members. No admin access required.</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#25D366,#7cf3c6);"></div>
+</div>
 <div class="package-grid">
 <div class="premium-package scroll-animate"><div class="side-glow" style="background:linear-gradient(180deg,#25D366,#7cf3c6);"></div><div class="top-border" style="background:linear-gradient(90deg,#25D366,#7cf3c6);"></div><div class="pkg-title"><i class="fab fa-whatsapp" style="color:#25D366;margin-right:8px;"></i>500 Members</div><div class="pkg-tagline">Group starter</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real & active</li><li><i class="fas fa-check-circle"></i> Safe & gradual</li><li><i class="fas fa-check-circle"></i> No admin access</li></ul><div class="pkg-price-wrap"><span class="old-price">₹1,499</span><span class="new-price">₹1,299</span><span class="save-tag">✨ Save ₹200</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#25D366,#7cf3c6);color:#fff;box-shadow:0 4px 20px rgba(37,211,102,0.15);" onclick="openPayment(1299,'WhatsApp Members','500')">Buy Now →</button></div>
 <div class="premium-package scroll-animate delay-1" style="border-color:rgba(255,215,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#25D366,#7cf3c6);"></div><div class="top-border" style="background:linear-gradient(90deg,#25D366,#7cf3c6);"></div><span class="pkg-badge popular">⭐ POPULAR</span><div class="pkg-title"><i class="fab fa-whatsapp" style="color:#25D366;margin-right:8px;"></i>1K Members</div><div class="pkg-tagline">Group credibility</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real members</li><li><i class="fas fa-check-circle"></i> Safe delivery</li><li><i class="fas fa-check-circle"></i> Gradual speed</li></ul><div class="pkg-price-wrap"><span class="old-price">₹2,499</span><span class="new-price">₹2,299</span><span class="save-tag">✨ Save ₹200</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#25D366,#7cf3c6);color:#fff;box-shadow:0 4px 20px rgba(37,211,102,0.15);" onclick="openPayment(2299,'WhatsApp Members','1K')">Buy Now →</button></div>
@@ -313,7 +388,12 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 </div>
 
 <!-- TELEGRAM -->
-<div id="telegram" class="section-head-hider scroll-animate delay-2" style="margin-top:50px;"><div class="icon-big" style="color:#26A5E4;"><i class="fab fa-telegram-plane"></i></div><h2><span class="highlight" style="background:linear-gradient(135deg,#26A5E4,#0088cc);-webkit-background-clip:text;color:transparent;">Telegram Members</span></h2><div class="sub-text">Real & active members. No admin access required.</div><div class="glow-line" style="background:linear-gradient(90deg,#26A5E4,#0088cc);"></div></div>
+<div id="telegram" class="section-head-hider scroll-animate delay-2" style="margin-top:50px;">
+<div class="icon-big" style="color:#26A5E4;"><i class="fab fa-telegram-plane"></i></div>
+<h2><span class="highlight" style="background:linear-gradient(135deg,#26A5E4,#0088cc);-webkit-background-clip:text;color:transparent;">Telegram Members</span></h2>
+<div class="sub-text">Real & active members. No admin access required.</div>
+<div class="glow-line" style="background:linear-gradient(90deg,#26A5E4,#0088cc);"></div>
+</div>
 <div class="package-grid">
 <div class="premium-package scroll-animate"><div class="side-glow" style="background:linear-gradient(180deg,#26A5E4,#0088cc);"></div><div class="top-border" style="background:linear-gradient(90deg,#26A5E4,#0088cc);"></div><span class="pkg-badge hot">🔥 HOT</span><div class="pkg-title"><i class="fab fa-telegram-plane" style="color:#26A5E4;margin-right:8px;"></i>500 Members</div><div class="pkg-tagline">Group starter</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real & active</li><li><i class="fas fa-check-circle"></i> Safe & gradual</li><li><i class="fas fa-check-circle"></i> No admin access</li></ul><div class="pkg-price-wrap"><span class="old-price">₹299</span><span class="new-price">₹199</span><span class="save-tag">✨ Save ₹100</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#26A5E4,#0088cc);color:#fff;box-shadow:0 4px 20px rgba(0,136,204,0.15);" onclick="openPayment(199,'Telegram Members','500')">Buy Now →</button></div>
 <div class="premium-package scroll-animate delay-1" style="border-color:rgba(255,215,0,0.08);"><div class="side-glow" style="background:linear-gradient(180deg,#26A5E4,#0088cc);"></div><div class="top-border" style="background:linear-gradient(90deg,#26A5E4,#0088cc);"></div><span class="pkg-badge popular">⭐ POPULAR</span><div class="pkg-title"><i class="fab fa-telegram-plane" style="color:#26A5E4;margin-right:8px;"></i>1K Members</div><div class="pkg-tagline">Group credibility</div><ul class="pkg-features"><li><i class="fas fa-check-circle"></i> Real members</li><li><i class="fas fa-check-circle"></i> Safe delivery</li><li><i class="fas fa-check-circle"></i> Gradual speed</li></ul><div class="pkg-price-wrap"><span class="old-price">₹499</span><span class="new-price">₹299</span><span class="save-tag">✨ Save ₹200</span></div><div class="pkg-trust"><span><i class="fas fa-shield-alt"></i> 100% Safe</span><span><i class="fas fa-rocket"></i> Fast</span></div><button class="btn-buy" style="background:linear-gradient(135deg,#26A5E4,#0088cc);color:#fff;box-shadow:0 4px 20px rgba(0,136,204,0.15);" onclick="openPayment(299,'Telegram Members','1K')">Buy Now →</button></div>
@@ -371,7 +451,7 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 <div class="footer-bottom">© 2026 Boostora • All Rights Reserved</div>
 </footer>
 
-<!-- QR MODAL -->
+<!-- QR MODAL - PAYMENT -->
 <div class="qr-modal" id="qrModal">
 <div class="qr-modal-content">
 <button class="close-btn" onclick="closeModal()">✕</button>
@@ -393,8 +473,140 @@ footer{background:rgba(6,6,12,0.98);border-top:1px solid rgba(255,255,255,0.02);
 <!-- TOAST -->
 <div id="customToast"></div>
 
-<!-- SCRIPTS -->
-<script src="js/supabase.js"></script>
-<script src="js/app.js"></script>
+<!-- ===== JAVASCRIPT - COMPLETE ===== -->
+<script>
+// ===== SUPABASE CONFIG =====
+const SUPABASE_CONFIG = {
+  url: 'https://yolssztxwzedeamjxigb.supabase.co',
+  anonKey: 'sb_publishable_mQ__ZoSSNO4Jjsn5SmbSGw_qlRQStF3'
+};
+const supabase = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+
+// ===== TOAST =====
+function showToast(msg, isError) {
+  let t = document.getElementById('customToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'customToast';
+    t.style.cssText = 'position:fixed;bottom:30px;right:30px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:14px;z-index:99999;max-width:400px;box-shadow:0 10px 40px rgba(0,0,0,0.4);transform:translateY(100px);opacity:0;transition:all 0.4s;background:#0b1e33;color:#fff;border-left:4px solid #7cf3c6;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.className = isError ? 'error' : 'show';
+  t.style.background = isError ? '#7f1d1d' : '#0b1e33';
+  t.style.borderLeftColor = isError ? '#ff6b6b' : '#7cf3c6';
+  t.style.transform = 'translateY(0)';
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.transform = 'translateY(100px)'; t.style.opacity = '0'; }, 4000);
+}
+
+// ===== UPI & WHATSAPP =====
+const UPI_ID = "rishicreation4@okhdfcbank";
+const WHATSAPP_NO = "919259118523";
+let currentOrder = {};
+
+// ===== OPEN PAYMENT MODAL =====
+function openPayment(amount, service, pkg) {
+  currentOrder = { amount: Number(amount), service: service, pkg: pkg };
+  document.getElementById('modalService').textContent = service;
+  document.getElementById('modalPackage').textContent = pkg;
+  document.getElementById('modalAmount').textContent = '₹' + amount;
+  document.getElementById('qrImage').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=' + UPI_ID + '&pn=Boostora&am=' + amount + '&cu=INR';
+  document.getElementById('qrModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+// ===== CLOSE MODAL =====
+function closeModal() {
+  document.getElementById('qrModal').classList.remove('show');
+  document.body.style.overflow = 'auto';
+  document.getElementById('custLink').value = '';
+  document.getElementById('txnId').value = '';
+}
+
+// ===== COPY UPI =====
+function copyUPIModal() {
+  navigator.clipboard.writeText(UPI_ID).then(() => {
+    const b = document.querySelector('.copy-btn-modal');
+    b.textContent = '✅ Copied!';
+    setTimeout(() => b.textContent = '📋 Copy', 2000);
+  });
+}
+
+// ===== CONFIRM ORDER =====
+async function confirmOrder() {
+  const link = document.getElementById('custLink').value.trim();
+  const txnId = document.getElementById('txnId').value.trim();
+  if (!link) { showToast('⚠️ Please enter profile URL', true); return; }
+  if (!txnId) { showToast('⚠️ Please enter UPI Transaction ID', true); return; }
+
+  let platform = '';
+  if (currentOrder.service.includes('Instagram')) platform = 'Instagram';
+  else if (currentOrder.service.includes('YouTube')) platform = 'YouTube';
+  else if (currentOrder.service.includes('WhatsApp')) platform = 'WhatsApp';
+  else if (currentOrder.service.includes('Telegram')) platform = 'Telegram';
+  else if (currentOrder.service.includes('Meta Ads')) platform = 'Meta Ads';
+  else platform = 'Other';
+
+  let pkgName = currentOrder.pkg;
+  if (pkgName === 'Basic' || pkgName === 'Pro' || pkgName === 'Premium') { /* keep */ } 
+  else if (pkgName.includes('K') || !isNaN(pkgName)) { pkgName = currentOrder.pkg + ' Package'; } 
+  else { pkgName = currentOrder.pkg + ' Package'; }
+
+  const payload = {
+    customer_name: 'Customer', whatsapp: '', service: currentOrder.service, platform: platform,
+    package: pkgName, quantity: parseInt(currentOrder.pkg) || 0, username_link: link,
+    payment_method: 'UPI', utr: txnId, amount: currentOrder.amount,
+    payment_status: 'Pending', order_status: 'Pending',
+    notes: 'Order placed via website • ' + new Date().toLocaleString()
+  };
+
+  const btn = document.querySelector('.btn-confirm');
+  const orig = btn.textContent;
+  btn.textContent = '⏳ Saving...';
+  btn.disabled = true;
+
+  try {
+    const { data, error } = await supabase.from('Boostora').insert([payload]).select();
+    if (error) { showToast('❌ ' + error.message, true); btn.textContent = orig; btn.disabled = false; return; }
+    const id = data?.[0]?.id || 'N/A';
+    showToast('✅ Order saved! ID: ' + id);
+    const msg = '🟢 NEW ORDER - BOOSTORA\n\n📦 Service: ' + currentOrder.service + '\n📊 Package: ' + currentOrder.pkg + '\n💰 Amount: ₹' + currentOrder.amount + '\n\n🔗 Profile/Post URL: ' + link + '\n💳 Transaction ID: ' + txnId + '\n🆔 Order ID: ' + id + '\n\n⏰ Order Time: ' + new Date().toLocaleString() + '\n\nPlease process this order.';
+    window.open('https://wa.me/' + WHATSAPP_NO + '?text=' + encodeURIComponent(msg), '_blank');
+    document.getElementById('custLink').value = '';
+    document.getElementById('txnId').value = '';
+    closeModal();
+  } catch (err) { showToast('❌ ' + err.message, true); } 
+  finally { btn.textContent = orig; btn.disabled = false; }
+}
+
+// ===== LIVE STATS =====
+function getRandomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function formatNumber(n){return n>=1000?(n/1000).toFixed(1)+'K':n.toString();}
+
+document.addEventListener('DOMContentLoaded', function(){
+  let ot=218, hc=1298;
+  setInterval(()=>{ ot+=getRandomInt(-3,8); if(ot<150)ot=150; if(ot>350)ot=350; if(document.getElementById('ordersToday')) document.getElementById('ordersToday').textContent=formatNumber(ot); },3000);
+  setInterval(()=>{ hc+=getRandomInt(1,5); if(hc>2500)hc=2500; if(document.getElementById('happyCustomers')) document.getElementById('happyCustomers').textContent=formatNumber(hc); },4000);
+  
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',function(e){ const t=document.querySelector(this.getAttribute('href')); if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});} }); });
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.scroll-animate').forEach(el => {
+    observer.observe(el);
+  });
+});
+
+document.getElementById('qrModal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+console.log('🚀 Boostora + Supabase integrated!');
+</script>
+
 </body>
 </html>
